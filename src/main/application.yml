@@ -1,0 +1,42 @@
+# Configuração padrão (dev) para o banco de dados H2 em memória.
+# Este perfil será ativado automaticamente por padrão.
+spring:
+  profiles:
+    active: dev
+---
+# Configuração do banco de dados H2 em memória (perfil 'dev')
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:mem:splitfiscaldb
+    username: sa
+    password:
+    driverClassName: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
+    properties:
+      hibernate:
+        format_sql: true
+---
+# Configuração do banco de dados PostgreSQL (perfil 'prod')
+# Para rodar com este perfil, use o comando: java -jar -Dspring.profiles.active=prod seu_app.jar
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driverClassName: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        format_sql: true
